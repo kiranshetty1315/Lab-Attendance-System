@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/static/css/admin/admin.css" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="dashboard-header">
+
+  <div class="header-left">
+    <div class="header-icon">
+      <i data-lucide="server"></i>
+    </div>
+    <div>
+      <h1 id="header-lab-name">Computer Lab – UB43</h1>
+      <p id="header-lab-id">Lab ID: UB43</p>
+    </div>
+  </div>
+
+  <div class="header-right">
+    <!-- Theme toggle placeholder -->
+    <button class="icon-btn" title="Toggle theme">
+      <i data-lucide="sun"></i>
+    </button>
+
+    <button id="btn-logout" class="logout-btn">
+      <i data-lucide="log-out"></i>
+      Logout
+    </button>
+  </div>
+
+</header>
+<!-- ========================================== -->
+
+
+<!-- ================= NAV TABS ================= -->
+<nav class="nav-tabs">
+
+  <button class="nav-tab nav-tab-active" data-tab="overview">
+    <i data-lucide="layout-dashboard"></i>
+    Lab Overview
+  </button>
+
+  <button class="nav-tab" data-tab="live-status">
+    <i data-lucide="activity"></i>
+    Live Lab Status
+  </button>
+
+  <button class="nav-tab" data-tab="sessions">
+    <i data-lucide="calendar-clock"></i>
+    Session Management
+  </button>
+
+  <button class="nav-tab" data-tab="attendance">
+    <i data-lucide="clipboard-list"></i>
+    Attendance Viewer
+  </button>
+
+  <button class="nav-tab" data-tab="reports">
+    <i data-lucide="file-bar-chart"></i>
+    Report Generation
+  </button>
+
+  <button class="nav-tab" data-tab="sync">
+    <i data-lucide="cloud"></i>
+    OneDrive Sync
+  </button>
+
+  <button class="nav-tab" data-tab="system">
+    <i data-lucide="settings"></i>
+    System Info
+  </button>
+
+</nav>
+<!-- =========================================== -->
+
+
+<!-- ================= MAIN ================= -->
+<main class="dashboard-main">
+
+  <!-- ========= LAB OVERVIEW PANEL ========= -->
+  <section id="panel-overview" class="panel-container">
+
+    <div class="panel-header">
+      <h2 class="panel-title">Lab Overview</h2>
+      <p class="panel-subtitle">
+        Summary of your lab configuration and system status
+      </p>
+    </div>
+
+    <div class="stats-grid">
+
+      <!-- Lab ID -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <div class="stat-icon bg-primary">#</div>
+          <span class="stat-label">Lab ID</span>
+        </div>
+        <p id="overview-lab-id" class="stat-value">UB43</p>
+      </div>
+
+      <!-- Lab Name -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <div class="stat-icon bg-info">🏢</div>
+          <span class="stat-label">Lab Name</span>
+        </div>
+        <p id="overview-lab-name" class="stat-value stat-value-lg">
+          Computer Lab – UB43
+        </p>
+      </div>
+
+      <!-- Total Systems -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <div class="stat-icon bg-success">🖥️</div>
+          <span class="stat-label">Total Systems</span>
+        </div>
+        <p id="overview-total-systems" class="stat-value">40</p>
+        <p id="overview-active-systems" class="stat-subtext">38 active</p>
+      </div>
+
+      <!-- Disabled Systems -->
+      <div class="stat-card">
+        <div class="stat-card-header">
+          <div class="stat-icon bg-warning">⚠️</div>
+          <span class="stat-label">Disabled</span>
+        </div>
+        <p id="overview-disabled-systems" class="stat-value">2</p>
+        <p class="stat-subtext">systems offline</p>
+      </div>
+
+    </div>
+
+    <!-- Status Summary -->
+    <div class="status-summary">
+      <div class="status-row">
+        <span class="status-dot"></span>
+        <span class="status-text">Lab Status: Operational</span>
+      </div>
+      <p class="status-subtext">
+        All systems are monitored and ready for use
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ========= LIVE LAB STATUS PANEL ========= -->
+<section id="panel-live-status" class="panel-container hidden">
+
+  <!-- Header -->
+  <div class="panel-header">
+    <h2 class="panel-title">Live Lab Status</h2>
+    <p class="panel-subtitle">
+      Real-time monitoring of current lab activity
+    </p>
+  </div>
+
+  <!-- Current Session Card -->
+  <div class="stat-card mb-6">
+
+    <div class="live-session-header">
+      <div class="live-session-left">
+        <div class="live-session-icon bg-success">
+          <i data-lucide="activity"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold">Current Session</h3>
+          <p class="text-xs text-muted">Active session information</p>
+        </div>
+      </div>
+
+      <span id="live-session-status" class="status-badge status-active">
+        Active
+      </span>
+    </div>
+
+    <!-- Active Session Info -->
+    <div id="live-session-details" class="live-session-grid">
+      <div>
+        <p class="live-label">Session Type</p>
+        <p id="live-session-type" class="live-value">Lecture</p>
+      </div>
+
+      <div>
+        <p class="live-label">Subject</p>
+        <p id="live-subject" class="live-value">Data Structures</p>
+      </div>
+
+      <div>
+        <p class="live-label">Lecturer</p>
+        <p id="live-lecturer" class="live-value">Dr. Smith</p>
+      </div>
+    </div>
+
+    <!-- Idle Message (hidden by default) -->
+    <div id="live-session-idle" class="hidden live-idle">
+      No active session. Lab is in idle mode.
+    </div>
+
+  </div>
+
+  <!-- System Usage -->
+  <div class="stats-grid">
+
+    <!-- Systems In Use -->
+    <div class="stat-card">
+      <div class="stat-card-header">
+        <div class="stat-icon bg-primary">
+          <i data-lucide="monitor"></i>
+        </div>
+        <span class="stat-label">Systems in Use</span>
+      </div>
+
+      <p id="live-systems-in-use" class="stat-value">
+        28 <span class="stat-subtext">/ 40</span>
+      </p>
+
+      <div class="progress-wrapper">
+        <div class="progress-bar">
+          <div id="live-usage-bar" class="progress-fill" style="width: 70%;"></div>
+        </div>
+        <p id="live-usage-text" class="progress-text">
+          70% capacity utilized
+        </p>
+      </div>
+    </div>
+
+    <!-- Available Systems -->
+    <div class="stat-card">
+      <div class="stat-card-header">
+        <div class="stat-icon bg-success">
+          <i data-lucide="monitor-off"></i>
+        </div>
+        <span class="stat-label">Available Systems</span>
+      </div>
+
+      <p id="live-available-systems" class="stat-value text-success">
+        12
+      </p>
+
+      <p class="stat-subtext">
+        Ready for student use
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="live-legend">
+    <div class="legend-item">
+      <span class="legend-dot bg-success"></span>
+      Available: <span id="legend-available">12</span>
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot bg-primary"></span>
+      In Use: <span id="legend-in-use">28</span>
+    </div>
+  </div>
+
+</section>
+<!-- ========================================= -->
+  <!-- ========= SESSION MANAGEMENT PANEL ========= -->
+<section id="panel-sessions" class="panel-container hidden">
+
+  <!-- Header -->
+  <div class="panel-header">
+    <h2 class="panel-title">Session Management</h2>
+    <p class="panel-subtitle">
+      Create and manage lab sessions
+    </p>
+  </div>
+
+  <!-- Create Session Card -->
+  <div class="stat-card mb-6">
+
+    <h3 class="section-title">
+      <i data-lucide="plus"></i>
+      Create New Session
+    </h3>
+
+    <form id="create-session-form" class="session-form">
+
+      <div class="form-group">
+        <label>Session Type</label>
+        <select id="session-type">
+          <option value="Lecture">Lecture</option>
+          <option value="Practice">Practice</option>
+          <option value="Tutorial">Tutorial</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" id="session-subject" placeholder="Enter subject name">
+      </div>
+
+      <div class="form-group">
+        <label>Lecturer</label>
+        <input type="text" id="session-lecturer" placeholder="Enter lecturer name">
+      </div>
+
+      <div class="form-group">
+        <label>Start Time</label>
+        <input type="time" id="session-start-time">
+      </div>
+
+      <div class="form-group">
+        <label>End Time</label>
+        <input type="time" id="session-end-time">
+      </div>
+
+      <div class="form-group">
+        <label>Validity</label>
+        <select id="session-validity">
+          <option value="ONE_DAY">One Day</option>
+          <option value="WEEKLY">Weekly</option>
+          <option value="FOREVER">Forever</option>
+        </select>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">
+          <i data-lucide="plus"></i>
+          Create Session
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Sessions Table -->
+  <div class="stat-card">
+
+    <h3 class="section-title">Configured Sessions</h3>
+
+    <div class="table-wrapper">
+      <table class="data-table" id="sessions-table">
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Subject</th>
+            <th>Lecturer</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Validity</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- JS will populate rows -->
+          <tr>
+            <td colspan="8" class="table-empty">
+              No sessions configured
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ========= ATTENDANCE VIEWER PANEL ========= -->
+<section id="panel-attendance" class="panel-container hidden">
+
+  <!-- Header -->
+  <div class="panel-header">
+    <h2 class="panel-title">Attendance Viewer</h2>
+    <p class="panel-subtitle">
+      View and filter attendance records (read-only)
+    </p>
+  </div>
+
+  <!-- Filters -->
+  <div class="stat-card mb-6">
+
+    <h3 class="section-title">
+      <i data-lucide="filter"></i>
+      Filters
+    </h3>
+
+    <div class="attendance-filters">
+
+      <!-- Date -->
+      <div class="form-group">
+        <label>Date</label>
+        <div class="input-icon">
+          <i data-lucide="calendar"></i>
+          <input type="date" id="attendance-filter-date">
+        </div>
+      </div>
+
+      <!-- Subject -->
+      <div class="form-group">
+        <label>Subject</label>
+        <select id="attendance-filter-subject">
+          <option value="">All Subjects</option>
+          <!-- populated later -->
+        </select>
+      </div>
+
+      <!-- Entry Type -->
+      <div class="form-group">
+        <label>Entry Type</label>
+        <select id="attendance-filter-type">
+          <option value="">All Types</option>
+          <option value="Lecture">Lecture</option>
+          <option value="Practice">Practice</option>
+          <option value="Tutorial">Tutorial</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Attendance Table -->
+  <div class="stat-card">
+
+    <div class="attendance-table-header">
+      <h3 class="section-title">Attendance Records</h3>
+      <span id="attendance-count" class="attendance-count">
+        0 records found
+      </span>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="data-table" id="attendance-table">
+        <thead>
+          <tr>
+            <th>Roll Number / Student ID</th>
+            <th>Entry Time</th>
+            <th>Exit Time</th>
+            <th>Duration</th>
+            <th>Entry Type</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td colspan="5" class="table-empty">
+              No attendance records found for the selected filters
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Read-only Notice -->
+  <div class="attendance-readonly">
+    📋 This view is read-only. Attendance records are managed by the kiosk system.
+  </div>
+
+</section>
+<!-- =========================================== -->
+
+  <!-- ========= OTHER PANELS (PLACEHOLDERS) ========= -->
+  
+  
+  <section id="panel-reports" class="panel-container hidden"></section>
+  <section id="panel-sync" class="panel-container hidden"></section>
+  <section id="panel-system" class="panel-container hidden"></section>
+
+</main>
+<!-- ===================================== -->
+
+
+<!-- JS -->
+<script src="/static/js/admin/admin.js"></script>
+
+<script>
+  lucide.createIcons();
+</script>
+
+</body>
+</html>

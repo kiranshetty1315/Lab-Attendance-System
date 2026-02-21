@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Setup</title>
+  <link rel="stylesheet" href="/static/css/admin/admin.css">
+</head>
+<body>
+  <h2>Admin Sign Up (First-Time Setup)</h2>
+  <p>This page is shown only once.</p>
+
+  <input id="username" placeholder="Admin Username"><br>
+  <input id="password" type="password" placeholder="Admin Password"><br>
+  <input id="lab_id" placeholder="Lab ID (e.g. PYTHON)"><br>
+  <input id="lab_name" placeholder="Lab Name"><br>
+  <input id="total_systems" type="number" placeholder="Total Systems"><br>
+
+  <button onclick="setupAdmin()">Create Admin Account</button>
+
+  <p id="msg"></p>
+
+  <script src="/static/js/admin/admin.js"></script>
+</body>
+</html>
