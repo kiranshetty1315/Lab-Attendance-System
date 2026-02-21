@@ -745,11 +745,9 @@ For bugs, feature requests, or questions:
    - System information (OS, Python version)
 
 ### Repository Information
-- **Repository**: [Lab Attendance GitHub Repository]
-- **Issue Tracker**: [GitHub Issues]
+- **Repository**: [Lab Attendance GitHub Repository](https://github.com/kiranshetty1315/Lab-Attendance-System)
+- **Issue Tracker**: [GitHub Issues](https://github.com/kiranshetty1315/Lab-Attendance-System/issues)
 - **Documentation**: README.md (this file)
-- **License**: [Specify License]
-
 ---
 
 ## Changelog
